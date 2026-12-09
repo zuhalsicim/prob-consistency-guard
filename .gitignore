@@ -1,0 +1,9 @@
+# Lean 4 / Lake
+lean/.lake/
+
+# Rust / Cargo
+rust/target/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db

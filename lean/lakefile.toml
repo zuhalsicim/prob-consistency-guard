@@ -1,0 +1,6 @@
+name = "prob_consistency_guard"
+version = "0.1.0"
+defaultTargets = ["ProbConsistencyGuard"]
+
+[[lean_lib]]
+name = "ProbConsistencyGuard"

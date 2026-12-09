@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: Lean 4 Proof Kernel
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          build-args: ""
+      - name: Verify zero sorry in proof files
+        run: |
+          if grep -rn '\bsorry\b' ProbConsistencyGuard ProbConsistencyGuard.lean; then
+            echo "Found sorry in Lean sources"
+            exit 1
+          fi
+
+  rust:
+    name: Rust Propagator and Differential Fuzzer
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Run unit tests and differential fuzzer
+        run: cargo test --locked -- --nocapture
+      - name: Run Clippy with warnings denied
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Run CLI diagnostic scenarios
+        run: |
+          cargo run --locked -- --all
+          cargo run --locked -- --json > /tmp/report.json
+          python3 -m json.tool /tmp/report.json > /dev/null

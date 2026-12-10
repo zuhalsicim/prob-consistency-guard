@@ -1,5 +1,15 @@
 # prob-consistency-guard
 
+<p>
+  <a href="https://github.com/zuhalsicim/prob-consistency-guard/actions/workflows/ci.yml"><img src="https://github.com/zuhalsicim/prob-consistency-guard/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="lean-toolchain"><img src="https://img.shields.io/badge/Lean-4.36.0-1B6B73.svg" alt="Lean 4.36.0"></a>
+  <a href="lean/ProbConsistencyGuard/Verification.lean"><img src="https://img.shields.io/badge/sorry-0-1B6B73.svg" alt="0 sorry"></a>
+  <a href="rust/Cargo.toml"><img src="https://img.shields.io/badge/Rust-forbid(unsafe__code)-000000.svg?logo=rust" alt="Safe Rust"></a>
+  <a href="https://zuhalsicimkaradavut.com"><img src="https://img.shields.io/badge/Author-zuhalsicimkaradavut.com-2C3E50.svg" alt="zuhalsicimkaradavut.com"></a>
+</p>
+
+> **Quick Run (0 external dependencies):** `lake build` (Lean 4 proof kernel) · `cd rust && cargo test && cargo run -- --all` (128-bit exact rational engine + 2,500 random joint-distribution differential fuzzer)
+
 A modular probability interval propagator and consistency verifier with a constructive Lean 4 proof kernel and a safe, zero-dependency Rust engine.
 
 When several probabilistic modules are composed together (for example, epidemiology priors, sensor perception models, and physical regime conservation laws), each module can look valid in isolation while the combined network admits no joint probability distribution. Standard pipelines often hide this failure by assuming independence between variables or by propagating bounds in IEEE-754 `f64`, where rounding errors can either trigger false contradictions or mask small impossibilities.
@@ -105,3 +115,10 @@ Observed test and diagnostic results:
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Related Verification & Scientific Computing Suites
+
+- **Formal Verification (Lean 4 & Safe Rust):** [prob-consistency-guard](https://github.com/zuhalsicim/prob-consistency-guard) · [sql-rewrite-scorecard](https://github.com/zuhalsicim/sql-rewrite-scorecard) ([Interactive SQL 3VL Lab](https://zuhalsicimkaradavut.com/sql-null/)) · [clawvm-lean4-audit](https://github.com/zuhalsicim/clawvm-lean4-audit) · [when-tests-pass](https://github.com/zuhalsicim/when-tests-pass) ([Interactive WASM Mysteries](https://zuhalsicimkaradavut.com/when-tests-pass/)) · [Scientia Finita](https://scientia-finita.github.io)
+- **Numerical Reliability & Physics Simulation:** [tunnel-taught](https://github.com/zuhalsicim/tunnel-taught) ([WebGPU Wind Tunnel](https://zuhalsicimkaradavut.com/tunnel-taught/)) · [sciml-precision-audit](https://github.com/zuhalsicim/sciml-precision-audit) · [mixed-precision-stencils](https://github.com/zuhalsicim/mixed-precision-stencils) ([Float32 Microscope](https://zuhalsicimkaradavut.com/float32/)) · [cooling-surrogate](https://github.com/zuhalsicim/cooling-surrogate) · [dynamics-release-gate](https://github.com/zuhalsicim/dynamics-release-gate)
+- **Inverse Problems, CompBio & Scientific Imaging:** [differentiable-optics](https://github.com/zuhalsicim/differentiable-optics) · [sparse-tomography-lab](https://github.com/zuhalsicim/sparse-tomography-lab) · [inverse-uq-bench](https://github.com/zuhalsicim/inverse-uq-bench) · [geo-med-vision](https://github.com/zuhalsicim/geo-med-vision) · [esm2-precision-audit](https://github.com/zuhalsicim/esm2-precision-audit)
+- **Database Security & Production Verification Gates:** [tenant-guard](https://github.com/zuhalsicim/tenant-guard) · [sim-tools-mcp](https://github.com/zuhalsicim/sim-tools-mcp) · [release-gate](https://github.com/zuhalsicim/release-gate) · [resumable-eval](https://github.com/zuhalsicim/resumable-eval) · [how-many-questions](https://github.com/zuhalsicim/how-many-questions)

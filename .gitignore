@@ -7,3 +7,4 @@ rust/target/
 # OS / editor artifacts
 .DS_Store
 Thumbs.db
+.lake/

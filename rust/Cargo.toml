@@ -4,6 +4,12 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT"
 description = "Verified exact-rational probability interval propagation and modular consistency guard"
+repository = "https://github.com/zuhalsicim/prob-consistency-guard"
+homepage = "https://zuhalsicimkaradavut.com"
+documentation = "https://docs.rs/prob-consistency-guard"
+readme = "README.md"
+keywords = ["probability", "interval-arithmetic", "verification", "rational", "uncertainty"]
+categories = ["mathematics", "science", "algorithms"]
 
 [lints.rust]
 unsafe_code = "forbid"

@@ -1,0 +1,11 @@
+name = "prob_consistency_guard"
+version = "0.1.0"
+description = "Constructive Lean 4 soundness and refutation theorems for modular probability interval propagation (0 sorry, 0 Classical.choice)"
+license = "MIT"
+homepage = "https://zuhalsicimkaradavut.com"
+keywords = ["probability", "formal-verification", "interval-arithmetic", "frechet-bounds"]
+srcDir = "lean"
+defaultTargets = ["ProbConsistencyGuard"]
+
+[[lean_lib]]
+name = "ProbConsistencyGuard"

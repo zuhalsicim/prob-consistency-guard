@@ -8,6 +8,10 @@
   <a href="https://zuhalsicimkaradavut.com"><img src="https://img.shields.io/badge/Author-zuhalsicimkaradavut.com-2C3E50.svg" alt="zuhalsicimkaradavut.com"></a>
 </p>
 
+<p align="center">
+  <img src="assets/overview.svg" alt="prob-consistency-guard overview diagram" width="100%">
+</p>
+
 > **Quick Run (0 external dependencies):** `lake build` (Lean 4 proof kernel) · `cd rust && cargo test && cargo run -- --all` (128-bit exact rational engine + 2,500 random joint-distribution differential fuzzer)
 
 A modular probability interval propagator and consistency verifier with a constructive Lean 4 proof kernel and a safe, zero-dependency Rust engine.

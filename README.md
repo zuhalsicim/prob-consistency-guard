@@ -1,3 +1,5 @@
+> **Archived note:** Active development moved into [vericore v1.1.0](https://github.com/zuhalsicim/vericore) (`vericore-prob` and Frechet-Boole Lean 4 theorems) and [invaria v1.1.0](https://github.com/zuhalsicim/invaria) (`stats.Frechet_prob_bounds` and `invaria.adapters.pymc`).
+
 # prob-consistency-guard
 
 **Catch impossible probability networks that IEEE-754 `f64` silently marks as consistent.** Exact 128-bit rational arithmetic in safe Rust (`#![forbid(unsafe_code)]`), backed by 71 constructive Lean 4 theorems with zero `sorry` and zero `Classical.choice`.

@@ -1,22 +1,32 @@
 # prob-consistency-guard
 
+**Catch impossible probability networks that IEEE-754 `f64` silently marks as consistent.** Exact 128-bit rational arithmetic in safe Rust (`#![forbid(unsafe_code)]`), backed by 71 constructive Lean 4 theorems with zero `sorry` and zero `Classical.choice`.
+
+```text
+P(A) = 1/2 + 2e-17,  P(B) = 1/2 + 2e-17,  P(A & B) = 0
+
+Naive IEEE-754 f64:        rounds P(A), P(B) down to 0.5  -> CONSISTENT (wrong)
+prob-consistency-guard:    P(A & B) in [1/25000000000000000, 0] -> INCONSISTENT (proved)
+```
+
+<p align="center">
+  <img src="assets/social-preview.png" alt="prob-consistency-guard catching a sub-ULP contradiction missed by IEEE-754 f64" width="100%">
+</p>
+
 <p>
   <a href="https://github.com/zuhalsicim/prob-consistency-guard/actions/workflows/ci.yml"><img src="https://github.com/zuhalsicim/prob-consistency-guard/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="lean-toolchain"><img src="https://img.shields.io/badge/Lean-4.36.0-1B6B73.svg" alt="Lean 4.36.0"></a>
   <a href="lean/ProbConsistencyGuard/Verification.lean"><img src="https://img.shields.io/badge/sorry-0-1B6B73.svg" alt="0 sorry"></a>
   <a href="rust/Cargo.toml"><img src="https://img.shields.io/badge/Rust-forbid(unsafe__code)-000000.svg?logo=rust" alt="Safe Rust"></a>
-  <a href="https://zuhalsicimkaradavut.com"><img src="https://img.shields.io/badge/Author-zuhalsicimkaradavut.com-2C3E50.svg" alt="zuhalsicimkaradavut.com"></a>
-</p>
-
-<p align="center">
-  <img src="assets/overview.svg" alt="prob-consistency-guard overview diagram" width="100%">
 </p>
 
 > **Quick Run (0 external dependencies):** `lake build` (Lean 4 proof kernel) · `cd rust && cargo test && cargo run -- --all` (128-bit exact rational engine + 2,500 random joint-distribution differential fuzzer)
 
-A modular probability interval propagator and consistency verifier with a constructive Lean 4 proof kernel and a safe, zero-dependency Rust engine.
-
 When several probabilistic modules are composed together (for example, epidemiology priors, sensor perception models, and physical regime conservation laws), each module can look valid in isolation while the combined network admits no joint probability distribution. Standard pipelines often hide this failure by assuming independence between variables or by propagating bounds in IEEE-754 `f64`, where rounding errors can either trigger false contradictions or mask small impossibilities.
+
+<p align="center">
+  <img src="assets/overview.svg" alt="prob-consistency-guard architecture overview" width="100%">
+</p>
 
 `prob-consistency-guard` separates the problem into two layers:
 
